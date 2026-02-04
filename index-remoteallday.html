@@ -1,0 +1,3087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="description" content="RemoteAllDay connects businesses with elite remote staff across AI, development, data, and support services. Scale your team with precision-matched professionals.">
+    <title>RemoteAllDay - Elite Remote Staff Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: rgba(10, 10, 10, 0.6);
+            --bg-tertiary: rgba(10, 10, 10, 0.4);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.5);
+            --text-tertiary: rgba(255, 255, 255, 0.4);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --card-bg: rgba(10, 10, 10, 0.6);
+            --card-hover-bg: rgba(15, 15, 15, 0.8);
+            --stat-bg: rgba(255, 255, 255, 0.02);
+            --gradient-1: #667eea;
+            --gradient-2: #764ba2;
+        }
+
+        body[data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: rgba(248, 249, 252, 0.9);
+            --bg-tertiary: rgba(245, 247, 250, 0.8);
+            --text-primary: #1a1a1a;
+            --text-secondary: rgba(0, 0, 0, 0.65);
+            --text-tertiary: rgba(0, 0, 0, 0.5);
+            --border-color: rgba(0, 0, 0, 0.08);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --card-hover-bg: rgba(255, 255, 255, 0.98);
+            --stat-bg: rgba(102, 126, 234, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            overflow-y: auto;
+            letter-spacing: -0.02em;
+            transition: background 0.3s ease, color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        /* Background Effects */
+        .gradient-bg {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1), transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1), transparent 50%);
+            animation: gradientShift 15s ease infinite;
+            z-index: 0;
+        }
+
+        body[data-theme="light"] .gradient-bg {
+            background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.08), transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.08), transparent 50%);
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(102, 126, 234, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(102, 126, 234, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+        }
+
+        body[data-theme="light"] .grid-bg {
+            background-image: 
+                linear-gradient(rgba(102, 126, 234, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(102, 126, 234, 0.06) 1px, transparent 1px);
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 0;
+            backdrop-filter: blur(20px);
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        body[data-theme="light"] header {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        header.scrolled {
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        body[data-theme="light"] header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.03em;
+        }
+
+        nav {
+            display: flex;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 0 4rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2), #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: gradientFlow 4s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 3.5rem;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: -0.01em;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .cta-button:hover::before {
+            transform: scale(2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Trust Indicators */
+        .trust-bar {
+            padding: 4rem 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+
+        .trust-header {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        /* Logo Carousel */
+        .logo-carousel {
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            position: relative;
+        }
+
+        .logo-carousel::before,
+        .logo-carousel::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 100px;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .logo-carousel::before {
+            left: 0;
+            background: linear-gradient(to right, var(--bg-secondary), transparent);
+        }
+
+        .logo-carousel::after {
+            right: 0;
+            background: linear-gradient(to left, var(--bg-secondary), transparent);
+        }
+
+        .logo-track {
+            display: flex;
+            gap: 4rem;
+            animation: scroll 30s linear infinite;
+            width: fit-content;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .logo-track:hover {
+            animation-play-state: paused;
+        }
+
+        .logo-item {
+            flex-shrink: 0;
+            width: 120px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.4;
+            filter: grayscale(100%);
+            transition: all 0.3s ease;
+        }
+
+        .logo-item:hover {
+            opacity: 0.8;
+            filter: grayscale(0%);
+        }
+
+        .logo-item svg {
+            width: 100%;
+            height: 100%;
+            color: var(--text-primary);
+        }
+
+        .trust-badges {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .trust-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 2rem 1.5rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .trust-badge:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.3);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.15);
+        }
+
+        .trust-badge.highlight {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .badge-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            color: var(--gradient-1);
+            margin-bottom: 0.5rem;
+        }
+
+        .trust-badge.highlight .badge-icon {
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+        }
+
+        .badge-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .badge-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.25rem;
+        }
+
+        .badge-desc {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            line-height: 1.5;
+        }
+
+
+        .trust-items {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .trust-badges {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .trust-badges {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .pricing-banner-inline {
+                gap: 1.5rem;
+                padding: 2.5rem;
+            }
+            .pricing-grid {
+                gap: 1.5rem;
+            }
+            .price-amount {
+                font-size: 2.2rem;
+            }
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .trust-item span {
+            font-size: 1.2rem;
+        }
+
+        /* Pricing Banner Inline */
+        .pricing-banner-inline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: nowrap;
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+            border-radius: 20px;
+            margin-bottom: 4rem;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .pricing-info {
+            text-align: center;
+        }
+
+        .pricing-tagline {
+            font-size: clamp(0.85rem, 2vw, 1.1rem);
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .pricing-grid {
+            display: flex;
+            gap: clamp(1rem, 3vw, 2.5rem);
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .price-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            min-width: 0;
+            flex-shrink: 1;
+        }
+
+        .price-label {
+            font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+
+        .price-amount {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .price-amount span {
+            font-size: clamp(0.8rem, 2vw, 1.2rem);
+            font-weight: 600;
+            opacity: 0.7;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+
+        /* Stats Section */
+        .stats {
+            padding: 6rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stats-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .stats-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+        }
+
+        .stats-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Use Cases Section */
+        .use-cases {
+            padding: 8rem 0;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .use-case-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .use-case-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .use-case-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(102, 126, 234, 0.4);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        .use-case-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 15px rgba(102, 126, 234, 0.4));
+        }
+
+        .use-case-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .use-case-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Who We Serve Section */
+        .who-we-serve {
+            padding: 8rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .who-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .serve-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .serve-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .serve-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.4);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.25);
+        }
+
+        .serve-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--gradient-1);
+        }
+
+        .serve-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--gradient-1);
+        }
+
+        .serve-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .serve-item p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 6rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+            border-radius: 20px;
+            background: var(--stat-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-item h2 {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2), #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.04em;
+        }
+
+        .stat-item p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 8rem 0;
+            text-align: center;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -0.04em;
+            color: var(--text-primary);
+        }
+
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-tertiary);
+            margin-bottom: 5rem;
+            font-size: 1.2rem;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3rem;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            text-align: center;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.08) 50%, transparent 70%);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 30px 80px rgba(102, 126, 234, 0.4);
+            background: var(--card-hover-bg);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover::after {
+            left: 100%;
+        }
+
+        .service-icon {
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: iconFloat 3s ease-in-out infinite;
+            color: var(--gradient-1);
+        }
+
+        .service-icon svg {
+            width: 40px;
+            height: 40px;
+            stroke: var(--gradient-1);
+            filter: drop-shadow(0 2px 8px rgba(102, 126, 234, 0.3));
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .service-price {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 1.25rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-list {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .service-list li {
+            padding: 0.6rem 0;
+            color: var(--text-tertiary);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-list li {
+            color: var(--text-secondary);
+        }
+
+        .service-list li::before {
+            content: '→';
+            margin-right: 0.7rem;
+            color: var(--gradient-1);
+            font-weight: 600;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 8rem 0;
+            background: var(--bg-tertiary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 2.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin: 0 auto 2rem;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .process-step h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .process-step p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 0;
+            text-align: center;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+            display: block !important;
+            width: 100% !important;
+            clear: both !important;
+            float: none !important;
+            position: relative !important;
+            margin-top: 0 !important;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(102, 126, 234, 0.1), transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .mini-trust-bar {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .mini-trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .trust-check {
+            color: #4ade80;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .mini-trust-bar {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+        }
+
+        .cta-button-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1.4rem 3.5rem;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.15rem;
+            letter-spacing: -0.01em;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-button-large::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .cta-button-large:hover::before {
+            transform: scale(2);
+        }
+
+        .cta-button-large:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(102, 126, 234, 0.6);
+        }
+
+        .cta-button-large svg {
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button-large:hover svg {
+            transform: translateX(5px);
+        }
+
+        .cta-button-large span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .copyright {
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        /* Theme Toggle */
+        }
+
+        /* Comparison Section - Compact & Animated */
+        .comparison-section {
+            padding: 6rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .combined-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            align-items: start;
+        }
+
+        .comparison-side {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .roi-side {
+            position: sticky;
+            top: 2rem;
+        }
+
+        .comparison-container {
+            max-width: 100%;
+            margin: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .comparison-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .comparison-item[data-delay="0"] { animation-delay: 0s; }
+        .comparison-item[data-delay="0.1"] { animation-delay: 0.1s; }
+        .comparison-item[data-delay="0.2"] { animation-delay: 0.2s; }
+        .comparison-item[data-delay="0.3"] { animation-delay: 0.3s; }
+        .comparison-item[data-delay="0.4"] { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .comparison-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.4);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .comparison-item.savings-highlight {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .compare-icon {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 12px;
+            animation: pulse 2s ease-in-out infinite;
+            color: var(--gradient-1);
+        }
+
+        .compare-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--gradient-1);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .compare-content {
+            flex: 1;
+        }
+
+        .compare-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+
+        .compare-values {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: nowrap;
+        }
+
+        .old-value {
+            font-size: 1rem;
+            color: var(--text-tertiary);
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .arrow-icon {
+            flex-shrink: 0;
+            stroke: var(--gradient-1);
+            animation: slideRight 1.5s ease-in-out infinite;
+        }
+
+        @keyframes slideRight {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        .new-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #4ade80;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .savings-highlight .compare-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .savings-amount {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .savings-amount .amount {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+
+        .savings-amount .period {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            margin-top: 0.25rem;
+        }
+
+        .savings-disclaimer {
+            max-width: 900px;
+            margin: 2rem auto 0;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* ROI Calculator */
+        .roi-calculator {
+            max-width: 100%;
+            margin: 0;
+            padding: 2.5rem;
+            background: transparent;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .roi-calculator::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gradient-1), var(--gradient-2));
+        }
+
+        .roi-title {
+            text-align: center;
+            font-size: 1.85rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .roi-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            color: var(--text-primary);
+            opacity: 0.7;
+            margin-bottom: 2rem;
+        }
+
+        .team-roles {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .role-item {
+            display: grid;
+            grid-template-columns: 2fr 130px auto;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: transparent;
+            border: 2px solid rgba(102, 126, 234, 0.25);
+            border-radius: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .role-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--gradient-1), var(--gradient-2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 10px 0 0 10px;
+        }
+
+        .role-item:hover {
+            border-color: rgba(102, 126, 234, 0.5);
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateX(6px);
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .role-item:hover::before {
+            opacity: 1;
+        }
+
+        .role-item select {
+            padding: 0.75rem 1rem;
+            background: transparent;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .role-item select:hover {
+            border-color: rgba(102, 126, 234, 0.6);
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .role-item select:focus {
+            outline: none;
+            border-color: var(--gradient-1);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        }
+
+        .role-item input {
+            flex: 1;
+            min-width: 50px;
+            padding: 0.75rem 0.5rem;
+            text-align: center;
+            background: transparent;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 800;
+            transition: all 0.2s ease;
+        }
+
+        .role-item input:hover {
+            border-color: rgba(102, 126, 234, 0.6);
+        }
+
+        .role-item input:focus {
+            outline: none;
+            border-color: var(--gradient-1);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+        }
+
+        .quantity-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 8px;
+            padding: 2px;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 800;
+            line-height: 1;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .qty-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .qty-btn:hover::before {
+            opacity: 1;
+        }
+
+        .qty-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+        }
+
+        .qty-btn:active {
+            transform: scale(0.95);
+        }
+
+        .qty-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .remove-role-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(239, 68, 68, 0.15);
+            border: 2px solid rgba(239, 68, 68, 0.4);
+            border-radius: 8px;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 1.2rem;
+            line-height: 1;
+            transition: all 0.2s ease;
+        }
+
+        .remove-role-btn:hover {
+            background: rgba(239, 68, 68, 0.3);
+            border-color: #ef4444;
+            transform: scale(1.15) rotate(90deg);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .remove-role-btn:active {
+            transform: scale(0.95) rotate(90deg);
+        }
+
+        .add-role-btn {
+            width: 100%;
+            padding: 0.875rem;
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px dashed rgba(102, 126, 234, 0.4);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .add-role-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .add-role-btn:hover {
+            border-color: rgba(102, 126, 234, 0.7);
+            border-style: solid;
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .add-role-btn:hover::before {
+            opacity: 1;
+        }
+
+        .savings-display {
+            padding: 1.75rem;
+            background: transparent;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 14px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            padding: 0.5rem 0;
+        }
+
+        .cost-row > span:first-child {
+            font-weight: 700;
+            color: var(--text-primary);
+            opacity: 0.8;
+        }
+
+        .cost-row:last-of-type {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .cost-comparison {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .us-cost {
+            color: var(--text-primary);
+            text-decoration: line-through;
+            font-size: 0.9rem;
+            opacity: 0.5;
+        }
+
+        .arrow {
+            color: var(--gradient-1);
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .rf-cost {
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .savings-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.75rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.25), rgba(118, 75, 162, 0.25));
+            border: 2px solid rgba(102, 126, 234, 0.5);
+            border-radius: 12px;
+            margin: 0 -0.75rem -0.75rem -0.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .savings-row::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.3) 0%, transparent 70%);
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+
+        .savings-row::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.15) 50%, 
+                transparent 100%);
+            transform: translateX(-100%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                opacity: 0.5;
+            }
+            50% { 
+                transform: scale(1.2) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            50%, 100% { transform: translateX(200%); }
+        }
+
+        .savings-row span:first-child {
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .savings-value {
+            font-size: 2.25rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #4ade80 0%, #3b82f6 40%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradient-shift 4s ease infinite;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 0 25px rgba(102, 126, 234, 0.5));
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .savings-value:hover {
+            transform: scale(1.1);
+        }
+
+        .roi-cta {
+            display: block;
+            text-align: center;
+            padding: 1.125rem;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roi-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .roi-cta:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 35px rgba(102, 126, 234, 0.7);
+        }
+
+        .roi-cta:hover::before {
+            opacity: 1;
+        }
+
+        .roi-cta:active {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .roi-calculator {
+                padding: 2rem;
+            }
+
+            .roi-title {
+                font-size: 1.5rem;
+            }
+
+            .role-item {
+                grid-template-columns: 1fr;
+            }
+
+            .cost-comparison {
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 0.25rem;
+            }
+
+            .arrow {
+                display: none;
+            }
+
+            .savings-value {
+                font-size: 1.85rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .comparison-item {
+                padding: 1.5rem;
+            }
+
+            .compare-icon {
+                font-size: 2rem;
+            }
+
+            .new-value {
+                font-size: 1.1rem;
+            }
+
+            .savings-amount .amount {
+                font-size: 2rem;
+            }
+
+            .savings-highlight .compare-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .savings-amount {
+                align-items: flex-start;
+            }
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 6rem 0;
+            background: var(--bg-primary);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.4);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.15);
+        }
+
+        .rating-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+        }
+
+        .quote-icon {
+            font-size: 4rem;
+            color: rgba(102, 126, 234, 0.2);
+            line-height: 1;
+            font-family: Georgia, serif;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .author-info {
+            flex: 1;
+        }
+
+        .author-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-title {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+        }
+
+        @media (max-width: 1024px) {
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        /* FAQ Section */
+        .faq-section {
+        .faq-section {
+            padding: 8rem 0;
+            background: var(--bg-secondary);
+            display: block !important;
+            width: 100% !important;
+            clear: both !important;
+            float: none !important;
+            position: relative !important;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 4rem auto 0;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .faq-item.active {
+            border-color: rgba(102, 126, 234, 0.4);
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.15);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.75rem 2rem;
+            background: transparent;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--gradient-1);
+        }
+
+        .faq-question span {
+            flex: 1;
+            padding-right: 1rem;
+        }
+
+        .faq-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s ease;
+            stroke: var(--text-secondary);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+            stroke: var(--gradient-1);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s ease;
+            padding: 0 2rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 2rem 1.75rem;
+        }
+
+        .faq-answer p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+
+        @media (max-width: 768px) {
+            .faq-question {
+                padding: 1.25rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .faq-item.active .faq-answer {
+                padding: 0 1.5rem 1.25rem;
+            }
+        }
+
+        .modal-role p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .modal-usecases {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .modal-usecase {
+            padding: 1rem;
+            background: var(--stat-bg);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .modal-usecase::before {
+            content: '→';
+            color: var(--gradient-1);
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+
+        .modal-cta {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .modal-cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                margin: 1rem;
+                max-height: 95vh;
+            }
+
+            .modal-header {
+                padding: 1.5rem;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+
+            .modal-roles,
+            .modal-usecases {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            nav { display: none; }
+            .pricing-banner-inline {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+                padding: 2rem;
+            }
+            .pricing-grid {
+                justify-content: center;
+                gap: clamp(0.75rem, 2vw, 1.5rem);
+            }
+            .combined-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .roi-side {
+                position: relative;
+                top: 0;
+            }
+            .service-grid,
+            .process-steps { grid-template-columns: 1fr; }
+            .stats-grid { 
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .use-case-grid {
+                grid-template-columns: 1fr;
+            }
+            .serve-grid {
+                grid-template-columns: 1fr;
+            }
+            .client-logos {
+                gap: 1rem;
+            }
+            .footer-content { flex-direction: column; text-align: center; }
+            .section-title { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 1024px) {
+            .use-case-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .serve-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 0 1rem; }
+            .hero { padding: 6rem 0 4rem; }
+            .services, .process { padding: 4rem 0; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <div class="gradient-bg"></div>
+    <div class="grid-bg"></div>
+    
+    <header>
+        <div class="container">
+            <div class="logo">RemoteAllDay</div>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#process">How It Works</a>
+                <a href="#contact">Get Started</a>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="hero">
+            <h1>
+                Hire Elite Remote Staff,<br>
+                <span class="gradient-text">Fully Managed & Outsourced</span>
+            </h1>
+            <p>
+                We handle everything from recruiting to management. Get dedicated professionals on your team without the overhead.
+            </p>
+            <a href="https://cal.com/daniel-cohen-ud2cv3/30min" target="_blank" class="cta-button">Schedule Your Free Consultation</a>
+        </section>
+    </div>
+
+    <section class="trust-bar">
+        <div class="container">
+            <!-- Pricing Banner -->
+            <div class="pricing-banner-inline">
+                <div class="pricing-info">
+                    <h3 class="pricing-tagline">Elite Remote Staff Starting At</h3>
+                    <div class="pricing-grid">
+                        <div class="price-item">
+                            <div class="price-label">Support</div>
+                            <div class="price-amount">$1,750<span>/mo</span></div>
+                        </div>
+                        <div class="price-item">
+                            <div class="price-label">Data</div>
+                            <div class="price-amount">$2,000<span>/mo</span></div>
+                        </div>
+                        <div class="price-item">
+                            <div class="price-label">Developers</div>
+                            <div class="price-amount">$3,000<span>/mo</span></div>
+                        </div>
+                        <div class="price-item">
+                            <div class="price-label">AI & Data Scientists</div>
+                            <div class="price-amount">$3,500<span>/mo</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trust-header">Join 100+ companies scaling with confidence</div>
+            
+            <!-- Logo Carousel -->
+            <div class="logo-carousel">
+                <div class="logo-track">
+                    <!-- First set of logos -->
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">TechCorp</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">StartupXYZ</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">BuildFast</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">ScaleUp</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">GrowthCo</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">InnovateLab</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">DevStudio</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">CloudTech</text>
+                        </svg>
+                    </div>
+                    
+                    <!-- Duplicate set for seamless loop -->
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">TechCorp</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">StartupXYZ</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">BuildFast</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">ScaleUp</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">GrowthCo</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">InnovateLab</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">DevStudio</text>
+                        </svg>
+                    </div>
+                    <div class="logo-item">
+                        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <text x="60" y="25" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">CloudTech</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <div class="badge-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="badge-title">Vetted Professionals</div>
+                    <div class="badge-desc">Thoroughly screened and verified</div>
+                </div>
+
+                <div class="trust-badge">
+                    <div class="badge-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L4 6v6c0 5.5 3.5 10 8 11 4.5-1 8-5.5 8-11V6l-8-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="badge-title">Secure & Compliant</div>
+                    <div class="badge-desc">Enterprise security standards</div>
+                </div>
+
+                <div class="trust-badge">
+                    <div class="badge-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="badge-title">30-Day Guarantee</div>
+                    <div class="badge-desc">Full refund if unsatisfied</div>
+                </div>
+
+                <div class="trust-badge">
+                    <div class="badge-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                            <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="17" cy="7" r="3" stroke="currentColor" stroke-width="2"/>
+                            <path d="M21 21v-2a3 3 0 0 0-3-3h-1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="badge-title">Fully Managed</div>
+                    <div class="badge-desc">We handle all team oversight</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="container">
+        <section class="stats">
+            <div class="stats-header">
+                <h2 class="stats-title">Complete Team Management</h2>
+                <p class="stats-subtitle">We handle recruitment, onboarding, HR, payroll, and oversight. You get quality professionals, zero hassle.</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h2>500+</h2>
+                    <p>Successful Hires</p>
+                </div>
+                <div class="stat-item">
+                    <h2>72hrs</h2>
+                    <p>Average Start Time</p>
+                </div>
+                <div class="stat-item">
+                    <h2>95%</h2>
+                    <p>Stay 1+ Year</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison-section combined-section">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <p class="section-subtitle">See the difference and calculate your savings</p>
+            
+            <div class="combined-grid">
+                <!-- Left Side: Comparison -->
+                <div class="comparison-side">
+            <div class="comparison-container">
+                <div class="comparison-item" data-delay="0">
+                    <div class="compare-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <div class="compare-content">
+                        <div class="compare-label">Time to Hire</div>
+                        <div class="compare-values">
+                            <span class="old-value">6-8 weeks</span>
+                            <svg class="arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span class="new-value">72 hours</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-delay="0.1">
+                    <div class="compare-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <div class="compare-content">
+                        <div class="compare-label">Annual Cost</div>
+                        <div class="compare-values">
+                            <span class="old-value">$120k+</span>
+                            <svg class="arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span class="new-value">$36k</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-delay="0.2">
+                    <div class="compare-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                    </div>
+                    <div class="compare-content">
+                        <div class="compare-label">HR & Payroll</div>
+                        <div class="compare-values">
+                            <span class="old-value">Your problem</span>
+                            <svg class="arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span class="new-value">We handle it</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-delay="0.3">
+                    <div class="compare-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    </div>
+                    <div class="compare-content">
+                        <div class="compare-label">Risk & Guarantee</div>
+                        <div class="compare-values">
+                            <span class="old-value">Risky</span>
+                            <svg class="arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span class="new-value">30-day guarantee</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-item savings-highlight" data-delay="0.4">
+                    <div class="compare-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <div class="compare-content">
+                        <div class="compare-label">Estimated Savings</div>
+                        <div class="savings-amount">
+                            <span class="amount">$84,000</span>
+                            <span class="period">per year*</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="savings-disclaimer">
+                *Based on average cost of hiring one full-time developer in the US ($120k/year) vs RemoteAllDay ($36k/year). Actual savings may vary by role and experience level.
+            </div>
+                </div>
+                <!-- End Comparison Side -->
+
+                <!-- Right Side: ROI Calculator -->
+                <div class="roi-side">
+            <!-- ROI Calculator -->
+            <div class="roi-calculator">
+                <h3 class="roi-title">Build Your Team with RemoteAllDay</h3>
+                <p class="roi-subtitle">Calculate your savings and see the difference</p>
+                
+                <div class="team-roles" id="teamRoles">
+                    <!-- Roles will be added here -->
+                </div>
+
+                <button type="button" class="add-role-btn" onclick="addRole()">
+                    + Add Another Role
+                </button>
+
+                <div class="savings-display">
+                    <div class="cost-row">
+                        <span>Monthly:</span>
+                        <div class="cost-comparison">
+                            <span class="us-cost" id="monthlyUS">$0</span>
+                            <span class="arrow">→</span>
+                            <span class="rf-cost" id="monthlyRF">$0</span>
+                        </div>
+                    </div>
+                    <div class="cost-row">
+                        <span>Yearly:</span>
+                        <div class="cost-comparison">
+                            <span class="us-cost" id="yearlyUS">$0</span>
+                            <span class="arrow">→</span>
+                            <span class="rf-cost" id="yearlyRF">$0</span>
+                        </div>
+                    </div>
+                    <div class="savings-row">
+                        <span>You Save:</span>
+                        <span class="savings-value" id="yearlySavings">$0/year</span>
+                    </div>
+                </div>
+
+                <a href="https://cal.com/daniel-cohen-ud2cv3/30min" target="_blank" class="roi-cta">
+                    Book a Call & Start Saving →
+                </a>
+            </div>
+                </div>
+                <!-- End ROI Side -->
+            </div>
+            <!-- End Combined Grid -->
+        </section>
+
+
+
+
+
+        <section class="who-we-serve">
+            <div class="who-content">
+                <h2 class="section-title">Who We Serve</h2>
+                <p class="section-subtitle">Companies at every stage of growth</p>
+                
+                <div class="serve-grid">
+                    <!-- Row 1: Company Stage -->
+                    <div class="serve-item" >
+                        <div class="serve-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="20" x2="12" y2="10"/>
+                                <line x1="18" y1="20" x2="18" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="16"/>
+                            </svg>
+                        </div>
+                        <h3>Startups</h3>
+                        <p>Build your team quickly without traditional hiring overhead</p>
+                    </div>
+
+                    <div class="serve-item" >
+                        <div class="serve-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                                <polyline points="17 6 23 6 23 12"/>
+                            </svg>
+                        </div>
+                        <h3>Scale-Ups</h3>
+                        <p>Expand your engineering and operations teams rapidly</p>
+                    </div>
+
+                    <div class="serve-item" >
+                        <div class="serve-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="4" y="2" width="16" height="20" rx="2"/>
+                                <path d="M9 22v-4h6v4"/>
+                                <path d="M8 6h.01M8 10h.01M8 14h.01M16 6h.01M16 10h.01M16 14h.01"/>
+                            </svg>
+                        </div>
+                        <h3>Enterprises</h3>
+                        <p>Access specialized staff for projects and transformation</p>
+                    </div>
+
+                    <div class="serve-item" >
+                        <div class="serve-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                <line x1="3" y1="6" x2="21" y2="6"/>
+                                <path d="M16 10a4 4 0 0 1-8 0"/>
+                            </svg>
+                        </div>
+                        <h3>Small Businesses</h3>
+                        <p>Affordable staff to compete with enterprise tech</p>
+                    </div>
+
+                    <!-- Row 2: Tech/SaaS -->
+                    <div class="serve-item" >
+                        <div class="serve-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                <line x1="8" y1="21" x2="16" y2="21"/>
+                                <line x1="12" y1="17" x2="12" y2="21"/>
+                            </svg>
+                        </div>
+                        <h3>SaaS/Tech Companies</h3>
+                        <p>Scale your product team without Silicon Valley costs</p>
+                    </div>
+
+                    <div class="serve-item" >
+                        <div class="serve-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v2"/>
+                                <path d="M12 20v2"/>
+                                <path d="m4.93 4.93 1.41 1.41"/>
+                                <path d="m17.66 17.66 1.41 1.41"/>
+                                <path d="M2 12h2"/>
+                                <path d="M20 12h2"/>
+                                <path d="m6.34 17.66-1.41 1.41"/>
+                                <path d="m19.07 4.93-1.41 1.41"/>
+                            </svg>
+                        </div>
+                        <h3>Agencies</h3>
+                        <p>Deliver client projects faster with white-label staff</p>
+                    </div>
+
+                    <div class="serve-item" >
+                        <div class="serve-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0z"/>
+                            </svg>
+                        </div>
+                        <h3>E-commerce & Retail</h3>
+                        <p>E-commerce development and customer support solutions</p>
+                    </div>
+
+                    <div class="serve-item" >
+                        <div class="serve-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <h3>Healthcare & Medical</h3>
+                        <p>HIPAA-compliant admin, billing, and patient support staff</p>
+                    </div>
+
+                    <!-- Row 3: Finance/Services -->
+                    <div class="serve-item" >
+                        <div class="serve-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="16"/>
+                                <line x1="15" y1="9" x2="9" y2="15"/>
+                            </svg>
+                        </div>
+                        <h3>Finance & Fintech</h3>
+                        <p>Trusted professionals for accounting, analysis, and operations</p>
+                    </div>
+
+                    <div class="serve-item" >
+                        <div class="serve-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                        </div>
+                        <h3>Real Estate</h3>
+                        <p>CRM systems and virtual assistants for property pros</p>
+                    </div>
+
+                    <div class="serve-item" >
+                        <div class="serve-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+                                <path d="M13 5v2"/>
+                                <path d="M13 17v2"/>
+                                <path d="M13 11v2"/>
+                            </svg>
+                        </div>
+                        <h3>Ticket Brokers</h3>
+                        <p>Ticketing systems and customer service operations</p>
+                    </div>
+
+                    <div class="serve-item" >
+                        <div class="serve-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                            </svg>
+                        </div>
+                        <h3>Non-Profits</h3>
+                        <p>Maximize your impact with affordable, mission-driven staff</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="services" id="services">
+            <h2 class="section-title">Hire Top Staff</h2>
+            <p class="section-subtitle">Full-time professionals, managed by us, dedicated to your success</p>
+            
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v12M6 12h12"/>
+                        </svg>
+                    </div>
+                    <h3>AI & Data Scientists</h3>
+                    <div class="service-price">Starting at $3,500/month</div>
+                    <p>Build AI products with experienced ML engineers and data scientists</p>
+                    <ul class="service-list">
+                        <li>Machine Learning Engineers</li>
+                        <li>AI/ML Specialists</li>
+                        <li>Data Scientists</li>
+                        <li>Computer Vision Engineers</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </div>
+                    <h3>Software Developers</h3>
+                    <div class="service-price">Starting at $3,000/month</div>
+                    <p>Scale your engineering team with skilled developers</p>
+                    <ul class="service-list">
+                        <li>Full Stack Developers</li>
+                        <li>Frontend Engineers</li>
+                        <li>Backend Engineers</li>
+                        <li>DevOps Engineers</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                        </svg>
+                    </div>
+                    <h3>Data Specialists</h3>
+                    <div class="service-price">Starting at $2,000/month</div>
+                    <p>Streamline operations with dedicated data professionals</p>
+                    <ul class="service-list">
+                        <li>Data Entry Specialists</li>
+                        <li>Database Administrators</li>
+                        <li>QA Analysts</li>
+                        <li>Data Processors</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 11v3a3 3 0 0 0 3 3h1"/>
+                            <path d="M21 11v3a3 3 0 0 1-3 3h-1"/>
+                            <path d="M3 11a9 9 0 0 1 18 0"/>
+                            <rect x="7" y="11" width="3" height="8" rx="1"/>
+                            <rect x="14" y="11" width="3" height="8" rx="1"/>
+                        </svg>
+                    </div>
+                    <h3>Support Specialists</h3>
+                    <div class="service-price">Starting at $1,750/month</div>
+                    <p>Deliver excellent customer service with professional agents</p>
+                    <ul class="service-list">
+                        <li>Customer Support Agents</li>
+                        <li>Technical Support Reps</li>
+                        <li>Virtual Assistants</li>
+                        <li>Multilingual Staff</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section class="process" id="process">
+            <div class="container">
+                <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">From consultation to onboarding in four simple steps</p>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Consultation</h3>
+                    <p>Share your requirements and team needs</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Staff Matching</h3>
+                    <p>Receive pre-vetted candidate profiles within 48 hours</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Interview</h3>
+                    <p>Meet candidates and select your ideal team members</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Onboard & Scale</h3>
+                    <p>Start working with your new team immediately</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Everything you need to know about working with RemoteAllDay</p>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(0)">
+                        <span>How do you vet and screen candidates?</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Every candidate goes through a rigorous 4-step screening process: technical skills assessment, English proficiency test, portfolio/reference check, and cultural fit interview. Only the top 5% of applicants make it to our staff pool. We also conduct background checks and verify all credentials before any placement.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(1)">
+                        <span>What if the person doesn't work out?</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We offer a 30-day money-back guarantee. If you're not satisfied with your hire within the first month, we'll provide a full refund or find you a replacement at no additional cost. After the first month, you can request a replacement anytime and we'll find you a new team member within 48 hours.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(2)">
+                        <span>Do I need to handle payroll, benefits, or HR?</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No. We handle everything. You pay one simple monthly fee and we manage all payroll, benefits, HR, compliance, and administrative tasks. Your team members are our employees, so you have zero overhead or legal obligations. Just focus on managing their work.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(3)">
+                        <span>What time zones do your team members work in?</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our staff pool spans multiple time zones including Eastern Europe, Latin America, and Asia. We can match you with professionals who work during your business hours or provide 24/7 coverage if needed. Most clients prefer 4-6 hours of overlap with their core team.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(4)">
+                        <span>How quickly can I start working with someone?</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Typically within 72 hours. After our initial consultation, we'll send you pre-vetted candidate profiles within 48 hours. Once you select your team members, they can start immediately. For specialized or senior roles, it may take 5-7 days to find the perfect match.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(5)">
+                        <span>Can I scale my team up or down?</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely. We operate on a month-to-month basis with no long-term contracts. Add team members as you grow or reduce your team during slower periods. Just give us 30 days notice for any changes. Most clients start with 1-2 people and scale from there.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(6)">
+                        <span>What tools and software do you support?</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our team members are experienced with all major tools and platforms including Slack, Jira, GitHub, Salesforce, HubSpot, AWS, and more. We'll train them on any proprietary systems you use. You provide the tool licenses, and we ensure they're up to speed quickly.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(7)">
+                        <span>How do you ensure data security and confidentiality?</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>All team members sign NDAs and confidentiality agreements. We use enterprise-grade security protocols, conduct regular security training, and can accommodate specific compliance requirements (GDPR, HIPAA, SOC 2). Your data and intellectual property are protected at all times.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <!-- Mini Trust Bar -->
+            <div class="mini-trust-bar">
+                <div class="mini-trust-item">
+                    <span class="trust-check">✓</span>
+                    <span>500+ Successful Hires</span>
+                </div>
+                <div class="mini-trust-item">
+                    <span class="trust-check">✓</span>
+                    <span>30-Day Money-Back Guarantee</span>
+                </div>
+                <div class="mini-trust-item">
+                    <span class="trust-check">✓</span>
+                    <span>Start in 72 Hours</span>
+                </div>
+            </div>
+
+            <div class="cta-content">
+                <h2 class="section-title">Ready to Build Your Team?</h2>
+                <p class="section-subtitle">Join 100+ companies scaling with RemoteAllDay. Book your free consultation today.</p>
+                <a href="https://cal.com/daniel-cohen-ud2cv3/30min" target="_blank" class="cta-button-large">
+                    <span>Book Your Free Call</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+        <section class="testimonials-section">
+            <div class="container">
+                <h2 class="section-title">Don't Just Take Our Word For It</h2>
+                <p class="section-subtitle">Real results from companies like yours</p>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="rating-badge">5.0 ★</div>
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">RemoteAllDay delivered 3 qualified developers in 4 days. Incredible speed without sacrificing quality. Best hiring decision we've made.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MT</div>
+                            <div class="author-info">
+                                <div class="author-name">Michael Torres</div>
+                                <div class="author-title">VP Engineering, ScaleUp Inc</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="rating-badge">5.0 ★</div>
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">Saved us $80k in the first year alone. The 30-day guarantee removed all risk. Our remote team performs just as well as local hires.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JL</div>
+                            <div class="author-info">
+                                <div class="author-name">Jennifer Lee</div>
+                                <div class="author-title">Founder, BuildFast</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="rating-badge">5.0 ★</div>
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">Finally, a staffing agency that actually delivers. Zero HR headaches, fully managed. We've scaled from 2 to 8 remote team members in 3 months.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">DP</div>
+                            <div class="author-info">
+                                <div class="author-name">David Park</div>
+                                <div class="author-title">CTO, GrowthCo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">RemoteAllDay</div>
+                <div class="footer-links">
+                    <a href="/cdn-cgi/l/email-protection#294a46475d484a5d695b4c44465d4c4f45465e074a4644">Contact</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 RemoteAllDay. Connecting businesses with elite remote staff worldwide.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Popup -->
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Header scroll effect
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ROI Calculator
+        const roleData = {
+            developer: { name: 'Software Developer', salary: 120000, monthlyCost: 3000 },
+            support: { name: 'Support Specialist', salary: 60000, monthlyCost: 1750 },
+            dataSpecialist: { name: 'Data Specialist', salary: 80000, monthlyCost: 2000 },
+            data: { name: 'AI & Data Scientist', salary: 140000, monthlyCost: 3500 }
+        };
+
+        let roleCounter = 0;
+
+        function formatCurrency(num) {
+            return '$' + Math.round(num).toLocaleString('en-US');
+        }
+
+        window.addRole = function() {
+            const container = document.getElementById('teamRoles');
+            const roleId = 'role_' + roleCounter++;
+            const isFirst = container.children.length === 0;
+            
+            const roleItem = document.createElement('div');
+            roleItem.className = 'role-item';
+            roleItem.id = roleId;
+            roleItem.innerHTML = `
+                <select onchange="calculateTotal()">
+                    <option value="developer">Software Developer ($3,000/mo)</option>
+                    <option value="support">Support Specialist ($1,750/mo)</option>
+                    <option value="dataSpecialist">Data Specialist ($2,000/mo)</option>
+                    <option value="data">AI & Data Scientist ($3,500/mo)</option>
+                </select>
+                <div class="quantity-control">
+                    <input type="number" min="1" max="50" value="1" onchange="calculateTotal()" readonly />
+                    <div class="quantity-buttons">
+                        <button type="button" class="qty-btn" onclick="adjustQuantity('${roleId}', 1)"><span>+</span></button>
+                        <button type="button" class="qty-btn" onclick="adjustQuantity('${roleId}', -1)"><span>−</span></button>
+                    </div>
+                </div>
+                ${isFirst ? '<div style="width: 32px;"></div>' : '<button type="button" class="remove-role-btn" onclick="removeRole(\'' + roleId + '\')">×</button>'}
+            `;
+            
+            container.appendChild(roleItem);
+            calculateTotal();
+        };
+
+        window.adjustQuantity = function(roleId, delta) {
+            const roleItem = document.getElementById(roleId);
+            const input = roleItem.querySelector('input[type="number"]');
+            const currentValue = parseInt(input.value) || 1;
+            const newValue = Math.max(1, Math.min(50, currentValue + delta));
+            input.value = newValue;
+            calculateTotal();
+        };
+
+        window.removeRole = function(roleId) {
+            document.getElementById(roleId).remove();
+            calculateTotal();
+        };
+
+        function calculateTotal() {
+            const roleItems = document.querySelectorAll('.role-item');
+            let totalMonthlyUS = 0;
+            let totalMonthlyRF = 0;
+
+            roleItems.forEach(item => {
+                const roleType = item.querySelector('select').value;
+                const quantity = parseInt(item.querySelector('input').value) || 0;
+                
+                totalMonthlyUS += (roleData[roleType].salary / 12) * quantity;
+                totalMonthlyRF += roleData[roleType].monthlyCost * quantity;
+            });
+
+            const totalYearlyUS = totalMonthlyUS * 12;
+            const totalYearlyRF = totalMonthlyRF * 12;
+            const yearlySavings = totalYearlyUS - totalYearlyRF;
+
+            document.getElementById('monthlyUS').textContent = formatCurrency(totalMonthlyUS);
+            document.getElementById('monthlyRF').textContent = formatCurrency(totalMonthlyRF);
+            document.getElementById('yearlyUS').textContent = formatCurrency(totalYearlyUS);
+            document.getElementById('yearlyRF').textContent = formatCurrency(totalYearlyRF);
+            
+            // Animate the savings value
+            const savingsEl = document.getElementById('yearlySavings');
+            const oldValue = savingsEl.textContent;
+            const newValue = formatCurrency(yearlySavings) + '/year';
+            
+            if (oldValue !== newValue) {
+                savingsEl.style.transform = 'scale(1.15)';
+                setTimeout(() => {
+                    savingsEl.textContent = newValue;
+                    savingsEl.style.transform = 'scale(1)';
+                }, 150);
+            }
+        }
+
+        // Initialize with one role
+        document.addEventListener('DOMContentLoaded', function() {
+            addRole();
+        });
+
+        // FAQ Accordion
+        window.toggleFAQ = function(index) {
+            const items = document.querySelectorAll('.faq-item');
+            const clickedItem = items[index];
+            const isActive = clickedItem.classList.contains('active');
+            
+            // Close all items
+            items.forEach(item => item.classList.remove('active'));
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                clickedItem.classList.add('active');
+            }
+        };
+
+        // Show more FAQs
+    </script>
+
+</body>
+</html>
